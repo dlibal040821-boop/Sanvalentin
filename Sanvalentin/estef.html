@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>💖 Para Ti 💖</title>
+
+<style>
+body{
+    margin:0;
+    font-family: Arial, sans-serif;
+    text-align:center;
+    background: linear-gradient(#ffb6c1,#ffe4e1);
+    overflow:hidden;
+}
+
+.container{
+    padding:30px;
+}
+
+img{
+    width:50%;
+    max-width:240px;
+    border-radius:20px;
+    box-shadow:0 0 15px rgba(0,0,0,.4);
+    margin-bottom:15px;
+}
+
+h1{
+    color:#7a003c;
+}
+
+button{
+    padding:15px 30px;
+    font-size:18px;
+    border:none;
+    border-radius:30px;
+    background:#ff2f6d;
+    color:white;
+    cursor:pointer;
+    margin:10px;
+}
+
+#noBtn{
+    background:#999;
+}
+
+#yesBtn{
+    background:#ff0066;
+}
+
+#choices{
+    display:none;
+}
+
+#tulipan{
+    font-size:80px;
+    display:none;
+    animation: crecer 2s forwards;
+}
+
+@keyframes crecer{
+    from{transform:scale(0);}
+    to{transform:scale(1);}
+}
+
+.heart{
+    position:fixed;
+    bottom:-20px;
+    font-size:20px;
+    animation: flotar 6s linear infinite;
+}
+
+@keyframes flotar{
+    from{transform:translateY(0);}
+    to{transform:translateY(-110vh);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <img src="novia.jpg">
+    <h1 id="texto">Tengo algo para ti…</h1>
+
+    <button id="startBtn" onclick="mostrarPregunta()">Haz clic aquí ❤️</button>
+
+    <div id="choices">
+        <button id="yesBtn" onclick="acepta()">Sí 💖</button>
+        <button id="noBtn" onmouseover="huir()">No 😢</button>
+    </div>
+
+    <div id="tulipan">🌷</div>
+    <h1 id="finalMsg"></h1>
+</div>
+
+<audio id="musica" src="baile_inolvidable.mp3"></audio>
+
+<script>
+function mostrarPregunta(){
+    document.getElementById("texto").innerHTML =
+    "Desde que llegaste a mi vida todo es mejor.<br><br>¿Quieres ser mi San Valentín? ❤️🌹";
+
+    document.getElementById("startBtn").style.display="none";
+    document.getElementById("choices").style.display="block";
+    document.getElementById("musica").play();
+}
+
+function huir(){
+    const btn=document.getElementById("noBtn");
+    btn.style.position="absolute";
+    btn.style.left=Math.random()*80+"%";
+    btn.style.top=Math.random()*80+"%";
+}
+
+function acepta(){
+    document.getElementById("choices").style.display="none";
+    document.getElementById("texto").innerHTML="Sabía que dirías que sí 🥰";
+
+    document.getElementById("tulipan").style.display="block";
+
+    document.getElementById("finalMsg").innerHTML=
+    "Tienes una cita el 13, 14, 15 y toda la vida conmigo❤️";
+
+    lluviaCorazones();
+}
+
+function lluviaCorazones(){
+    setInterval(()=>{
+        const h=document.createElement("div");
+        h.className="heart";
+        h.innerHTML="❤️";
+        h.style.left=Math.random()*100+"vw";
+        h.style.fontSize=(15+Math.random()*25)+"px";
+        document.body.appendChild(h);
+
+        setTimeout(()=>h.remove(),6000);
+    },250);
+}
+</script>
+
+</body>
+</html>
